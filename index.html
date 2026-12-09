@@ -95,7 +95,7 @@
     }
 
     .portrait-toggle {
-      display: block;
+      display: grid;
       width: clamp(205px, 32vw, 345px);
       margin: 0 auto 24px;
       padding: 0;
@@ -103,8 +103,6 @@
       border-radius: 12px;
       background: transparent;
       color: inherit;
-      font: inherit;
-      font-size: 0.8rem;
       cursor: pointer;
     }
 
@@ -114,14 +112,24 @@
     }
 
     .hero-portrait {
+      grid-area: 1 / 1;
       width: 100%;
       height: auto;
-      vertical-align: middle;
       filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.18));
+    }
+
+    .portrait-head,
+    .portrait-toggle[aria-pressed="true"] .portrait-helmet {
+      opacity: 0;
+    }
+
+    .portrait-toggle[aria-pressed="true"] .portrait-head {
+      opacity: 1;
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .hero-portrait {
+        transition: opacity 350ms ease-in-out;
         animation: portrait-float 4.5s ease-in-out;
       }
     }
@@ -317,12 +325,11 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <button type="button" class="portrait-toggle">
-      <img class="hero-portrait" src="images/patriots-helmet.webp" width="640" height="640"
-        alt="Front-facing New England Patriots helmet" />
-      <img class="hero-portrait" src="images/tux-head.webp" width="640" height="640"
-        alt="Amogh Patankar smiling" hidden />
-      <span>Show portrait</span>
+    <button type="button" class="portrait-toggle" aria-label="Tux portrait" aria-pressed="false">
+      <img class="hero-portrait portrait-helmet" src="images/patriots-helmet.webp"
+        width="640" height="640" alt="" />
+      <img class="hero-portrait portrait-head" src="images/tux-head.webp"
+        width="640" height="640" alt="" />
     </button>
     <h2> ML Engineer at Meta. <br> Prev @ Hedra, AMD, Marvell, AWS, Stanford University School of Medicine.</h2>
     <p>Reach out at <a href="mailto:amogh.patankar@gmail.com">amogh.patankar@gmail.com</a>.</p>
@@ -413,13 +420,8 @@
 
   <script>
     const portraitToggle = document.querySelector('.portrait-toggle');
-    const [helmetImage, headImage] = portraitToggle.querySelectorAll('img');
-    const portraitLabel = portraitToggle.querySelector('span');
-
     function showPortrait(showHead) {
-      helmetImage.hidden = showHead;
-      headImage.hidden = !showHead;
-      portraitLabel.textContent = showHead ? 'Show helmet' : 'Show portrait';
+      portraitToggle.setAttribute('aria-pressed', String(showHead));
     }
 
     portraitToggle.addEventListener('pointerenter', (event) => {
@@ -435,7 +437,7 @@
     });
 
     portraitToggle.addEventListener('click', () => {
-      showPortrait(headImage.hidden);
+      showPortrait(portraitToggle.getAttribute('aria-pressed') === 'false');
     });
 
     // Date and Time Update
