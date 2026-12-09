@@ -40,7 +40,7 @@
       padding: 30px 40px;
       position: sticky;
       top: 0;
-      background-color: rgba(250, 250, 249, 0.95);
+      background-color: var(--header-background, rgba(250, 250, 249, 0.95));
       backdrop-filter: blur(10px);
       z-index: 100;
       border-bottom: 1px solid rgba(0, 0, 0, 0.05);
@@ -244,6 +244,21 @@
       color: #666;
       margin: 0;
       line-height: 1.5;
+    }
+
+    @media (min-width: 1000px) {
+      .header {
+        position: absolute;
+        inset: 0 0 auto;
+        background: transparent;
+        backdrop-filter: none;
+        border-bottom: 0;
+        pointer-events: none;
+      }
+
+      .header > * {
+        pointer-events: auto;
+      }
     }
 
     /* Responsive */
@@ -472,7 +487,7 @@
         // After 6PM - dark mode
         document.body.style.backgroundColor = '#232323';
         document.body.style.color = '#ffffff';
-        header.style.backgroundColor = '#232323';
+        header.style.setProperty('--header-background', '#232323');
         
         // Update all text elements to white
         document.querySelectorAll('.brand h1, .company-name, .hero h2').forEach(el => {
@@ -488,7 +503,7 @@
         // Before 6PM - light mode
         document.body.style.backgroundColor = '#fafaf9';
         document.body.style.color = '#1a1a1a';
-        header.style.backgroundColor = 'rgba(250, 250, 249, 0.95)';
+        header.style.removeProperty('--header-background');
         
         // Reset all text elements to original colors
         document.querySelectorAll('.brand h1, .company-name, .hero h2').forEach(el => {
