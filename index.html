@@ -96,7 +96,7 @@
 
     .portrait-toggle {
       display: block;
-      width: clamp(165px, 26vw, 285px);
+      width: clamp(205px, 32vw, 345px);
       margin: 0 auto 24px;
       padding: 0;
       border: 0;
@@ -416,11 +416,26 @@
     const [helmetImage, headImage] = portraitToggle.querySelectorAll('img');
     const portraitLabel = portraitToggle.querySelector('span');
 
-    portraitToggle.addEventListener('click', () => {
-      const showHead = headImage.hidden;
+    function showPortrait(showHead) {
       helmetImage.hidden = showHead;
       headImage.hidden = !showHead;
       portraitLabel.textContent = showHead ? 'Show helmet' : 'Show portrait';
+    }
+
+    portraitToggle.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch' && event.buttons === 0) {
+        showPortrait(true);
+      }
+    });
+
+    portraitToggle.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'touch') {
+        showPortrait(false);
+      }
+    });
+
+    portraitToggle.addEventListener('click', () => {
+      showPortrait(headImage.hidden);
     });
 
     // Date and Time Update
