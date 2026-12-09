@@ -94,6 +94,30 @@
       text-align: center;
     }
 
+    .hero-portrait {
+      display: block;
+      width: clamp(165px, 26vw, 285px);
+      height: auto;
+      margin: 0 auto 24px;
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.18));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-portrait {
+        animation: portrait-float 4.5s ease-in-out;
+      }
+    }
+
+    @keyframes portrait-float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
     .hero h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2rem;
@@ -275,6 +299,8 @@
 
   <!-- Hero Section -->
   <section class="hero">
+    <img class="hero-portrait" src="images/patriots-portrait.webp" width="640" height="640"
+      alt="Amogh Patankar smiling in a front-facing New England Patriots helmet" />
     <h2> ML Engineer at Meta. <br> Prev @ Hedra, AMD, Marvell, AWS, Stanford University School of Medicine.</h2>
     <p>Reach out at <a href="mailto:amogh.patankar@gmail.com">amogh.patankar@gmail.com</a>.</p>
   </section>
