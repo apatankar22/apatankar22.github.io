@@ -90,13 +90,13 @@
 
     /* Hero Section */
     .hero {
-      padding: 70px 40px 40px;
+      padding: 18px 40px 40px;
       text-align: center;
     }
 
     .portrait-toggle {
       display: grid;
-      width: clamp(205px, 32vw, 345px);
+      width: min(100%, 60vw, 106svh);
       margin: 0 auto 24px;
       padding: 0;
       border: 0;
@@ -279,7 +279,11 @@
       }
 
       .hero {
-        padding: 50px 20px 30px;
+        padding: 18px 12px 30px;
+      }
+
+      .portrait-toggle {
+        width: min(100%, 106svh);
       }
 
       .hero h2 {
@@ -326,10 +330,10 @@
   <!-- Hero Section -->
   <section class="hero">
     <button type="button" class="portrait-toggle" aria-label="Tux portrait" aria-pressed="false">
-      <img class="hero-portrait portrait-helmet" src="images/patriots-maye-jersey.webp"
-        width="640" height="640" alt="" />
-      <img class="hero-portrait portrait-head" src="images/tux-shoulders.webp"
-        width="640" height="640" alt="" />
+      <img class="hero-portrait portrait-helmet" src="images/patriots-rounded.webp"
+        width="1200" height="1200" alt="" />
+      <img class="hero-portrait portrait-head" src="images/tux-hero.webp"
+        width="1200" height="1200" alt="" />
     </button>
     <h2> ML Engineer at Meta. <br> Prev @ Hedra, AMD, Marvell, AWS, Stanford University School of Medicine.</h2>
     <p>Reach out at <a href="mailto:amogh.patankar@gmail.com">amogh.patankar@gmail.com</a>.</p>
