@@ -354,7 +354,7 @@
              C .075 -.13 .14 -.07 .14 .005
              C .14 .092 .06 .14 -.04 .119
              C -.17 .094 -.24 .055 -.38 .025 Z"
-          transform="translate(.5 .5)" />
+          transform="translate(.5 .5) scale(2)" />
         <filter id="portrait-feather" x="-.5" y="-.5" width="2" height="2"
           filterUnits="userSpaceOnUse">
           <feGaussianBlur stdDeviation=".024" />
@@ -490,7 +490,7 @@
         }
 
         const degrees = cometAngle * 180 / Math.PI;
-        portraitComet.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${degrees})`);
+        portraitComet.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${degrees}) scale(2)`);
       } else {
         previousCometPoint = undefined;
         cometAngle = 0;
