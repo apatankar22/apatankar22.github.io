@@ -40,7 +40,7 @@
       padding: 30px 40px;
       position: sticky;
       top: 0;
-      background-color: var(--header-background, rgba(250, 250, 249, 0.95));
+      background-color: rgba(250, 250, 249, 0.95);
       backdrop-filter: blur(10px);
       z-index: 100;
       border-bottom: 1px solid rgba(0, 0, 0, 0.05);
@@ -90,61 +90,8 @@
 
     /* Hero Section */
     .hero {
-      padding: 18px 40px 40px;
+      padding: 70px 40px 40px;
       text-align: center;
-    }
-
-    .portrait-toggle {
-      display: grid;
-      width: min(100%, 60vw, 106svh);
-      margin: 0 auto 24px;
-      padding: 0;
-      border: 0;
-      border-radius: 12px;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .portrait-toggle:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 4px;
-    }
-
-    .hero-portrait {
-      grid-area: 1 / 1;
-      width: 100%;
-      height: auto;
-      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.18));
-    }
-
-    .portrait-head {
-      opacity: 0;
-      mask-image: url(#portrait-reveal);
-    }
-
-    .portrait-toggle[aria-pressed="true"] .portrait-head {
-      opacity: 1;
-    }
-
-    .portrait-toggle[aria-pressed="true"] .portrait-helmet {
-      mask-image: url(#helmet-reveal);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-portrait {
-        animation: portrait-float 4.5s ease-in-out;
-      }
-    }
-
-    @keyframes portrait-float {
-      0%, 100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-12px);
-      }
     }
 
     .hero h2 {
@@ -249,21 +196,6 @@
       line-height: 1.5;
     }
 
-    @media (min-width: 1000px) {
-      .header {
-        position: absolute;
-        inset: 0 0 auto;
-        background: transparent;
-        backdrop-filter: none;
-        border-bottom: 0;
-        pointer-events: none;
-      }
-
-      .header > * {
-        pointer-events: auto;
-      }
-    }
-
     /* Responsive */
     @media (max-width: 768px) {
       .header {
@@ -297,11 +229,7 @@
       }
 
       .hero {
-        padding: 18px 12px 30px;
-      }
-
-      .portrait-toggle {
-        width: min(100%, 106svh);
+        padding: 50px 20px 30px;
       }
 
       .hero h2 {
@@ -347,33 +275,6 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-      <defs>
-        <path id="portrait-comet"
-          d="M -.38 .025 C -.24 .02 -.17 -.12 -.025 -.125
-             C .075 -.13 .14 -.07 .14 .005
-             C .14 .092 .06 .14 -.04 .119
-             C -.17 .094 -.24 .055 -.38 .025 Z"
-          transform="translate(.5 .5) scale(2)" />
-        <filter id="portrait-feather" x="-.5" y="-.5" width="2" height="2"
-          filterUnits="userSpaceOnUse">
-          <feGaussianBlur stdDeviation=".024" />
-        </filter>
-        <mask id="portrait-reveal" maskContentUnits="objectBoundingBox">
-          <use href="#portrait-comet" fill="white" filter="url(#portrait-feather)" />
-        </mask>
-        <mask id="helmet-reveal" maskContentUnits="objectBoundingBox">
-          <rect width="1" height="1" fill="white" />
-          <use href="#portrait-comet" fill="black" filter="url(#portrait-feather)" />
-        </mask>
-      </defs>
-    </svg>
-    <button type="button" class="portrait-toggle" aria-label="Reveal part of the tux portrait" aria-pressed="false">
-      <img class="hero-portrait portrait-helmet" src="images/patriots-rounded.webp"
-        width="1200" height="1200" alt="" />
-      <img class="hero-portrait portrait-head" src="images/tux-hero.webp"
-        width="1200" height="1200" alt="" />
-    </button>
     <h2> ML Engineer at Meta. <br> Prev @ Hedra, AMD, Marvell, AWS, Stanford University School of Medicine.</h2>
     <p>Reach out at <a href="mailto:amogh.patankar@gmail.com">amogh.patankar@gmail.com</a>.</p>
   </section>
@@ -462,69 +363,6 @@
   </section>
 
   <script>
-    const portraitToggle = document.querySelector('.portrait-toggle');
-
-    const portraitComet = document.querySelector('#portrait-comet');
-    let previousCometPoint;
-    let cometAngle = 0;
-
-    function setPortraitReveal(active, event) {
-      if (active) {
-        const bounds = portraitToggle.getBoundingClientRect();
-        const point = event ? {
-          x: (event.clientX - bounds.left) / bounds.width,
-          y: (event.clientY - bounds.top) / bounds.height
-        } : { x: 0.5, y: 0.5 };
-
-        if (previousCometPoint) {
-          const dx = point.x - previousCometPoint.x;
-          const dy = point.y - previousCometPoint.y;
-          if (Math.hypot(dx, dy) >= 0.012) {
-            const direction = Math.atan2(dy, dx);
-            const turn = direction - cometAngle;
-            cometAngle += Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.55;
-            previousCometPoint = point;
-          }
-        } else {
-          previousCometPoint = point;
-        }
-
-        const degrees = cometAngle * 180 / Math.PI;
-        portraitComet.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${degrees}) scale(2)`);
-      } else {
-        previousCometPoint = undefined;
-        cometAngle = 0;
-      }
-      portraitToggle.setAttribute('aria-pressed', String(active));
-    }
-
-    function scrubPortrait(event) {
-      if (event.pointerType !== 'touch' && event.buttons === 0) {
-        setPortraitReveal(true, event);
-      }
-    }
-
-    portraitToggle.addEventListener('pointerenter', scrubPortrait);
-    portraitToggle.addEventListener('pointermove', scrubPortrait);
-    portraitToggle.addEventListener('pointerleave', (event) => {
-      if (event.pointerType !== 'touch') {
-        setPortraitReveal(false);
-      }
-    });
-
-    let lastPortraitPointer = '';
-    portraitToggle.addEventListener('pointerdown', (event) => {
-      lastPortraitPointer = event.pointerType;
-    });
-
-    portraitToggle.addEventListener('click', (event) => {
-      const keyboardActivation = event.detail === 0;
-      if (keyboardActivation || lastPortraitPointer === 'touch') {
-        const active = portraitToggle.getAttribute('aria-pressed') === 'true';
-        setPortraitReveal(!active, keyboardActivation ? null : event);
-      }
-    });
-
     // Date and Time Update
     function updateDateTime() {
       const now = new Date();
@@ -553,7 +391,7 @@
         // After 6PM - dark mode
         document.body.style.backgroundColor = '#232323';
         document.body.style.color = '#ffffff';
-        header.style.setProperty('--header-background', '#232323');
+        header.style.backgroundColor = '#232323';
         
         // Update all text elements to white
         document.querySelectorAll('.brand h1, .company-name, .hero h2').forEach(el => {
@@ -569,7 +407,7 @@
         // Before 6PM - light mode
         document.body.style.backgroundColor = '#fafaf9';
         document.body.style.color = '#1a1a1a';
-        header.style.removeProperty('--header-background');
+        header.style.backgroundColor = 'rgba(250, 250, 249, 0.95)';
         
         // Reset all text elements to original colors
         document.querySelectorAll('.brand h1, .company-name, .hero h2').forEach(el => {
