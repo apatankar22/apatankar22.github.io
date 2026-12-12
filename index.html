@@ -95,10 +95,6 @@
     }
 
     .portrait-toggle {
-      --reveal-x: 50%;
-      --reveal-y: 50%;
-      --reveal-core: clamp(46px, 8.5vw, 110px);
-      --reveal-edge: calc(var(--reveal-core) * 1.55);
       display: grid;
       width: min(100%, 60vw, 106svh);
       margin: 0 auto 24px;
@@ -124,8 +120,7 @@
 
     .portrait-head {
       opacity: 0;
-      mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y),
-        black var(--reveal-core), transparent var(--reveal-edge));
+      mask-image: url(#portrait-reveal);
     }
 
     .portrait-toggle[aria-pressed="true"] .portrait-head {
@@ -133,8 +128,7 @@
     }
 
     .portrait-toggle[aria-pressed="true"] .portrait-helmet {
-      mask-image: radial-gradient(circle at var(--reveal-x) var(--reveal-y),
-        transparent var(--reveal-core), black var(--reveal-edge));
+      mask-image: url(#helmet-reveal);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -353,6 +347,27 @@
 
   <!-- Hero Section -->
   <section class="hero">
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <path id="portrait-comet"
+          d="M -.38 .025 C -.24 .02 -.17 -.12 -.025 -.125
+             C .075 -.13 .14 -.07 .14 .005
+             C .14 .092 .06 .14 -.04 .119
+             C -.17 .094 -.24 .055 -.38 .025 Z"
+          transform="translate(.5 .5)" />
+        <filter id="portrait-feather" x="-.5" y="-.5" width="2" height="2"
+          filterUnits="userSpaceOnUse">
+          <feGaussianBlur stdDeviation=".024" />
+        </filter>
+        <mask id="portrait-reveal" maskContentUnits="objectBoundingBox">
+          <use href="#portrait-comet" fill="white" filter="url(#portrait-feather)" />
+        </mask>
+        <mask id="helmet-reveal" maskContentUnits="objectBoundingBox">
+          <rect width="1" height="1" fill="white" />
+          <use href="#portrait-comet" fill="black" filter="url(#portrait-feather)" />
+        </mask>
+      </defs>
+    </svg>
     <button type="button" class="portrait-toggle" aria-label="Reveal part of the tux portrait" aria-pressed="false">
       <img class="hero-portrait portrait-helmet" src="images/patriots-rounded.webp"
         width="1200" height="1200" alt="" />
@@ -449,14 +464,36 @@
   <script>
     const portraitToggle = document.querySelector('.portrait-toggle');
 
+    const portraitComet = document.querySelector('#portrait-comet');
+    let previousCometPoint;
+    let cometAngle = 0;
+
     function setPortraitReveal(active, event) {
-      if (event) {
+      if (active) {
         const bounds = portraitToggle.getBoundingClientRect();
-        portraitToggle.style.setProperty('--reveal-x', (event.clientX - bounds.left) + 'px');
-        portraitToggle.style.setProperty('--reveal-y', (event.clientY - bounds.top) + 'px');
-      } else if (active) {
-        portraitToggle.style.removeProperty('--reveal-x');
-        portraitToggle.style.removeProperty('--reveal-y');
+        const point = event ? {
+          x: (event.clientX - bounds.left) / bounds.width,
+          y: (event.clientY - bounds.top) / bounds.height
+        } : { x: 0.5, y: 0.5 };
+
+        if (previousCometPoint) {
+          const dx = point.x - previousCometPoint.x;
+          const dy = point.y - previousCometPoint.y;
+          if (Math.hypot(dx, dy) >= 0.012) {
+            const direction = Math.atan2(dy, dx);
+            const turn = direction - cometAngle;
+            cometAngle += Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.55;
+            previousCometPoint = point;
+          }
+        } else {
+          previousCometPoint = point;
+        }
+
+        const degrees = cometAngle * 180 / Math.PI;
+        portraitComet.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${degrees})`);
+      } else {
+        previousCometPoint = undefined;
+        cometAngle = 0;
       }
       portraitToggle.setAttribute('aria-pressed', String(active));
     }
